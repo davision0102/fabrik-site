@@ -28,6 +28,16 @@ export const en: Dictionary = {
     entries: [
       {
         date: '2026-12-18',
+        title: 'The starter opens on a blank page',
+        text: 'No landing page to delete: a new project opens on "Let’s design", with no menu. This presentation now lives on its own site.',
+      },
+      {
+        date: '2026-12-18',
+        title: 'Six community design skills',
+        text: 'Impeccable, Vercel’s Web Interface Guidelines, unslop, and three of Emil Kowalski’s skills now ship with the starter.',
+      },
+      {
+        date: '2026-12-18',
         title: 'A changelog',
         text: 'This page: Fabrik’s latest changes at a glance, with a discreet link at the bottom of every page.',
       },
@@ -107,8 +117,8 @@ export const en: Dictionary = {
           text: 'In Claude Code, Cursor or VS Code. If it’s your first time, the README guide walks you through it step by step.',
         },
         {
-          title: 'Describe your site',
-          text: '“Add a portfolio page with my projects in a grid.” The assistant takes care of it, you fine-tune the result.',
+          title: 'Describe your first screen',
+          text: 'Your project opens on a blank “Let’s design” page. Write “Make me a portfolio page with my projects in a grid”, the assistant builds it, you fine-tune the result.',
         },
       ],
     },

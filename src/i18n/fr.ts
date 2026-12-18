@@ -30,6 +30,16 @@ export const fr = {
     entries: [
       {
         date: '2026-12-18',
+        title: 'Le starter démarre sur une page blanche',
+        text: 'Plus de landing à effacer\u00a0: un nouveau projet s’ouvre sur «\u00a0Let’s design\u00a0», sans menu. Cette présentation vit désormais sur son propre site.',
+      },
+      {
+        date: '2026-12-18',
+        title: 'Six skills design de la communauté',
+        text: 'Impeccable, les Web Interface Guidelines de Vercel, unslop, et trois skills d’Emil Kowalski sont inclus dans le starter.',
+      },
+      {
+        date: '2026-12-18',
         title: 'Un journal des changements',
         text: 'Cette page\u00a0: les nouveautés de Fabrik en bref, avec un lien discret en bas de chaque page.',
       },
@@ -109,8 +119,8 @@ export const fr = {
           text: 'Dans Claude Code, Cursor ou VS Code. Si c’est ta première fois, le guide du README t’accompagne pas à pas.',
         },
         {
-          title: 'Décris ton site',
-          text: '«\u00a0Ajoute une page portfolio avec mes projets en grille.\u00a0» L’assistant s’en charge, tu ajustes le rendu.',
+          title: 'Décris ton premier écran',
+          text: 'Ton projet s’ouvre sur une page blanche, «\u00a0Let’s design\u00a0». Tu écris «\u00a0Fais-moi une page portfolio avec mes projets en grille\u00a0», l’assistant la construit, tu ajustes le rendu.',
         },
       ],
     },

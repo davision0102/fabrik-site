@@ -5,9 +5,13 @@
  */
 export const site = {
   name: 'Fabrik',
+  /**
+   * Dépôt du starter (celui qu'on télécharge), pas celui de cette vitrine :
+   * les boutons « Utiliser ce template » et « GitHub » y mènent.
+   */
   repo: 'davision0102/fabrik',
-  /** Adresse de la démo en ligne (GitHub Pages, voir le skill `deploy`). */
-  demoUrl: 'https://davision0102.github.io/fabrik/',
+  /** Adresse de cette vitrine en ligne (GitHub Pages, voir le skill `deploy`). */
+  demoUrl: 'https://davision0102.github.io/fabrik-design/',
   get githubUrl() {
     return `https://github.com/${this.repo}`
   },
