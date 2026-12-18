@@ -7,7 +7,7 @@ Format ouvert : https://agents.md
 
 Le public visé comprend des designers et des personnes qui ne codent pas : explique simplement ce que tu fais, sans jargon, et propose de vérifier le rendu dans le navigateur.
 
-Ce dépôt est **la vitrine de Fabrik** (`fabrik-site`) : le site qui présente le starter, avec sa landing, la page `/ui` et le journal `/changelog`. Le starter lui-même est un autre dépôt (`davision0102/fabrik`) ; `site.repo` pointe vers lui pour les boutons « Utiliser ce template » et « GitHub ».
+Ce dépôt est **la vitrine de Fabrik** (`fabrik-site`) : le site qui présente le starter, avec sa landing, la démo animée `/demo` (scénario dans `src/lib/demo-script.ts`, textes dans `demo` des fichiers i18n), la page `/ui` et le journal `/changelog`. Le starter lui-même est un autre dépôt (`davision0102/fabrik`) ; `site.repo` pointe vers lui pour les boutons « Utiliser ce template » et « GitHub ».
 Le nom et les liens du projet sont centralisés dans `src/config/site.ts`. Le site est bilingue (français et anglais, sélecteur FR / EN dans l'en-tête) : tous les textes visibles sont dans `src/i18n/fr.ts` et `src/i18n/en.ts`.
 
 ## Stack

@@ -94,6 +94,17 @@
   --brand-foreground: oklch(0.99 0 0);
 }
 
+/* Couleur « bleu nuit » de la page Démo, appliquée seulement à l'aperçu. */
+.demo-blue {
+  --brand: oklch(0.45 0.13 262);
+  --brand-foreground: oklch(0.99 0 0);
+}
+
+.dark .demo-blue {
+  --brand: oklch(0.74 0.11 262);
+  --brand-foreground: oklch(0.17 0.02 262);
+}
+
 .dark {
   --background: oklch(0.17 0.008 160);
   --foreground: oklch(0.96 0.006 160);

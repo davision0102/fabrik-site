@@ -5,7 +5,7 @@ Le site de présentation de [Fabrik](https://github.com/davision0102/fabrik), le
 - **En ligne :** https://davision0102.github.io/fabrik-site/
 - **Le starter à télécharger :** https://github.com/davision0102/fabrik
 
-Ce dépôt contient uniquement la vitrine : la page d'accueil qui raconte le starter, la page des composants et le journal des nouveautés. Le starter lui-même, celui qui s'ouvre sur une page blanche « Let's design », vit dans son propre dépôt.
+Ce dépôt contient uniquement la vitrine : la page d'accueil qui raconte le starter, la démo animée, la page des composants et le journal des nouveautés. Le starter lui-même, celui qui s'ouvre sur une page blanche « Let's design », vit dans son propre dépôt.
 
 ## Travailler dessus
 

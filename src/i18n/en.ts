@@ -4,6 +4,7 @@ import type { Dictionary } from './fr'
 export const en: Dictionary = {
   nav: {
     home: 'Home',
+    demo: 'Demo',
     homeLabel: 'home',
     components: 'Components',
     github: 'Source code on GitHub',
@@ -20,6 +21,73 @@ export const en: Dictionary = {
     code: 'View the code on GitHub →',
     updated: 'Updated',
   },
+  demo: {
+    eyebrow: 'Demo',
+    title: 'Watch Fabrik in action.',
+    intro:
+      'A conversation with your AI assistant on the left, your site on the right. In four requests, the blank page becomes a live portfolio.',
+    player: 'Animated demo of Fabrik',
+    chat: {
+      title: 'AI assistant',
+      placeholder: 'Describe what you want…',
+      send: 'Send',
+    },
+    steps: [
+      {
+        label: 'Blank page',
+        prompt: '',
+        replies: [],
+      },
+      {
+        label: 'First page',
+        prompt:
+          'Make me a portfolio page: a short intro, then my projects in a grid',
+        replies: [
+          'Reading AGENTS.md and the skills…',
+          '✓ Home page replaced',
+          '✓ 6 projects added in a grid',
+        ],
+      },
+      {
+        label: 'Color',
+        prompt: 'Change the main color to midnight blue',
+        replies: [
+          'design-system skill: main color',
+          '✓ The whole site follows the new color',
+        ],
+      },
+      {
+        label: 'Go live',
+        prompt: 'Put the site online',
+        replies: ['✓ Pushed to GitHub', '✓ Live, ready to share'],
+      },
+    ],
+    preview: {
+      blankTitle: 'Let’s design.',
+      blankText: 'This page is empty on purpose.',
+      brand: 'Studio Lumen',
+      nav: ['Work', 'About', 'Contact'],
+      title: 'Product design, from idea to screen.',
+      text: 'I design simple interfaces for demanding teams.',
+      projects: [
+        'Banking app',
+        'Atelier Nord identity',
+        'Dashboard',
+        'Festival website',
+        'Gardening app',
+        'Design system',
+      ],
+      localUrl: 'localhost:5173',
+      onlineUrl: 'studio-lumen.github.io',
+      online: 'Live',
+    },
+    controls: {
+      play: 'Play',
+      pause: 'Pause',
+      replay: 'Replay',
+      steps: 'Demo steps',
+    },
+  },
   changelog: {
     eyebrow: 'Changelog',
     title: 'What’s new',
@@ -29,6 +97,10 @@ export const en: Dictionary = {
       {
         date: '2026-12-18',
         changes: [
+          {
+            title: 'A Demo page',
+            text: 'A new tab shows Fabrik in action: a conversation with the assistant on the left, the site building itself on the right.',
+          },
           {
             title: 'A terminal that types itself',
             text: 'On the home page, commands are typed letter by letter, like in a real terminal. The animation turns off if you reduce motion on your device.',

@@ -37,7 +37,10 @@ function RootLayout() {
             >
               {t.nav.home}
             </Link>
-            <Link to="/ui" className={navLinkClass}>
+            <Link to="/demo" className={navLinkClass}>
+              {t.nav.demo}
+            </Link>
+            <Link to="/ui" className={`${navLinkClass} max-sm:hidden`}>
               {t.nav.components}
             </Link>
             <span

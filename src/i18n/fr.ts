@@ -6,6 +6,7 @@
 export const fr = {
   nav: {
     home: 'Accueil',
+    demo: 'Démo',
     homeLabel: 'accueil',
     components: 'Composants',
     github: 'Code source sur GitHub',
@@ -22,6 +23,73 @@ export const fr = {
     code: 'Voir le code sur GitHub →',
     updated: 'Mis à jour le',
   },
+  demo: {
+    eyebrow: 'Démo',
+    title: 'Regarde Fabrik en action.',
+    intro:
+      'Une conversation avec ton assistant IA à gauche, ton site à droite. En quatre demandes, la page blanche devient un portfolio en ligne.',
+    player: 'Démo animée de Fabrik',
+    chat: {
+      title: 'Assistant IA',
+      placeholder: 'Décris ce que tu veux…',
+      send: 'Envoyer',
+    },
+    steps: [
+      {
+        label: 'Page blanche',
+        prompt: '',
+        replies: [],
+      },
+      {
+        label: 'Première page',
+        prompt:
+          'Fais-moi une page portfolio : une intro, puis mes projets en grille',
+        replies: [
+          'Lecture de AGENTS.md et des skills…',
+          '✓ Page d’accueil remplacée',
+          '✓ 6 projets ajoutés en grille',
+        ],
+      },
+      {
+        label: 'Couleur',
+        prompt: 'Change la couleur principale en bleu nuit',
+        replies: [
+          'Skill design-system\u00a0: couleur principale',
+          '✓ Tout le site suit la nouvelle couleur',
+        ],
+      },
+      {
+        label: 'Mise en ligne',
+        prompt: 'Mets le site en ligne',
+        replies: ['✓ Envoyé sur GitHub', '✓ En ligne, prêt à partager'],
+      },
+    ],
+    preview: {
+      blankTitle: 'Let’s design.',
+      blankText: 'Cette page est vide, et c’est voulu.',
+      brand: 'Studio Lumen',
+      nav: ['Projets', 'À propos', 'Contact'],
+      title: 'Design produit, de l’idée à l’écran.',
+      text: 'Je dessine des interfaces simples pour des équipes exigeantes.',
+      projects: [
+        'Application bancaire',
+        'Identité Atelier Nord',
+        'Tableau de bord',
+        'Site de festival',
+        'Appli de jardinage',
+        'Design system',
+      ],
+      localUrl: 'localhost:5173',
+      onlineUrl: 'studio-lumen.github.io',
+      online: 'En ligne',
+    },
+    controls: {
+      play: 'Lire',
+      pause: 'Pause',
+      replay: 'Rejouer',
+      steps: 'Étapes de la démo',
+    },
+  },
   changelog: {
     eyebrow: 'Journal',
     title: 'Les dernières nouveautés',
@@ -31,6 +99,10 @@ export const fr = {
       {
         date: '2026-12-18',
         changes: [
+          {
+            title: 'Une page Démo',
+            text: 'Un nouvel onglet montre Fabrik en action\u00a0: une conversation avec l’assistant à gauche, le site qui se construit à droite.',
+          },
           {
             title: 'Un terminal qui s’écrit tout seul',
             text: 'Sur la page d’accueil, les commandes se tapent lettre par lettre, comme dans un vrai terminal. L’animation se coupe si tu réduis les animations sur ton appareil.',
