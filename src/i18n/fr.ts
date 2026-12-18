@@ -32,6 +32,10 @@ export const fr = {
         date: '2026-12-18',
         changes: [
           {
+            title: 'Un terminal qui s’écrit tout seul',
+            text: 'Sur la page d’accueil, les commandes se tapent lettre par lettre, comme dans un vrai terminal. L’animation se coupe si tu réduis les animations sur ton appareil.',
+          },
+          {
             title: 'Les skills à l’honneur',
             text: 'La page d’accueil présente les 17 skills inclus, ceux de Fabrik et ceux de la communauté.',
           },

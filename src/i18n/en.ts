@@ -30,6 +30,10 @@ export const en: Dictionary = {
         date: '2026-12-18',
         changes: [
           {
+            title: 'A terminal that types itself',
+            text: 'On the home page, commands are typed letter by letter, like in a real terminal. The animation turns off if you reduce motion on your device.',
+          },
+          {
             title: 'Skills in the spotlight',
             text: 'The home page now presents the 17 included skills, Fabrik’s own and the community’s.',
           },

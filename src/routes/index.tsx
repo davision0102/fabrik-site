@@ -12,6 +12,7 @@ import { CopyCommand } from '@/components/copy-command'
 import { GithubIcon } from '@/components/github-icon'
 import { buttonVariants } from '@/components/ui/button'
 import { site } from '@/config/site'
+import { useTypewriter } from '@/hooks/use-typewriter'
 import { useI18n } from '@/i18n/context'
 import { cn } from '@/lib/utils'
 
@@ -110,8 +111,50 @@ function Hero() {
   )
 }
 
+type TerminalLine =
+  { command: string } | { output: React.ReactNode; muted?: boolean }
+
 function TerminalPreview() {
   const { t } = useI18n()
+  const term = t.home.terminal
+
+  const lines: TerminalLine[] = [
+    { command: 'npm install' },
+    { output: 'added 312 packages in 4s', muted: true },
+    { command: 'npm run dev' },
+    {
+      output: (
+        <>
+          <span className="text-brand">VITE v8</span>{' '}
+          <span className="text-muted-foreground">ready in 380 ms</span>
+        </>
+      ),
+    },
+    { output: '➜ Local: http://localhost:5173/', muted: true },
+    { output: '\u00a0' },
+    { command: `claude "${term.prompt}"` },
+    { output: term.reading, muted: true },
+    {
+      output: (
+        <>
+          <span className="text-brand">✓</span> {term.created}
+        </>
+      ),
+    },
+    {
+      output: (
+        <>
+          <span className="text-brand">✓</span> {term.linked}
+        </>
+      ),
+    },
+    // Invite finale, vide, où le curseur clignote une fois tout tapé.
+    { command: '' },
+  ]
+
+  const typewriter = useTypewriter(
+    lines.map((line) => ('command' in line ? line.command.length : null)),
+  )
 
   return (
     <div className="min-w-0 animate-in delay-150 duration-700 fill-mode-both fade-in slide-in-from-bottom-6 motion-reduce:animate-none">
@@ -126,23 +169,29 @@ function TerminalPreview() {
         </div>
         <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7">
           <code>
-            <Line prompt>npm install</Line>
-            <Line muted>added 312 packages in 4s</Line>
-            <Line prompt>npm run dev</Line>
-            <Line>
-              <span className="text-brand">VITE v8</span>{' '}
-              <span className="text-muted-foreground">ready in 380 ms</span>
-            </Line>
-            <Line muted>➜ Local: http://localhost:5173/</Line>
-            <Line>&nbsp;</Line>
-            <Line prompt>claude "{t.home.terminal.prompt}"</Line>
-            <Line muted>{t.home.terminal.reading}</Line>
-            <Line>
-              <span className="text-brand">✓</span> {t.home.terminal.created}
-            </Line>
-            <Line>
-              <span className="text-brand">✓</span> {t.home.terminal.linked}
-            </Line>
+            {lines.map((line, i) => {
+              // Tout le texte reste dans la page (lecteurs d'écran, taille
+              // stable) : ce qui n'est pas encore « tapé » est juste transparent.
+              const hidden = i > typewriter.line
+              const active = i === typewriter.line
+              if ('command' in line) {
+                const typed = active ? typewriter.chars : Infinity
+                return (
+                  <Line key={i} prompt hidden={hidden}>
+                    {line.command.slice(0, typed)}
+                    {active && <Caret />}
+                    <span className="opacity-0">
+                      {line.command.slice(typed)}
+                    </span>
+                  </Line>
+                )
+              }
+              return (
+                <Line key={i} muted={line.muted} hidden={hidden}>
+                  {line.output}
+                </Line>
+              )
+            })}
           </code>
         </pre>
       </div>
@@ -150,22 +199,35 @@ function TerminalPreview() {
   )
 }
 
+function Caret() {
+  return (
+    <span
+      aria-hidden="true"
+      className="ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-caret bg-brand motion-reduce:animate-none"
+    />
+  )
+}
+
 function Line({
   children,
   prompt,
   muted,
+  hidden,
 }: {
   children: React.ReactNode
   prompt?: boolean
   muted?: boolean
+  hidden?: boolean
 }) {
   return (
-    <span className={cn('block', muted && 'text-muted-foreground')}>
-      {prompt && (
-        <span className="text-brand select-none" aria-hidden="true">
-          ${' '}
-        </span>
+    <span
+      className={cn(
+        'block',
+        muted && 'text-muted-foreground',
+        hidden && 'opacity-0',
       )}
+    >
+      {prompt && <span className="text-brand select-none">$ </span>}
       {children}
     </span>
   )
