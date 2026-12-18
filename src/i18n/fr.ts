@@ -26,37 +26,51 @@ export const fr = {
     eyebrow: 'Journal',
     title: 'Les dernières nouveautés',
     intro:
-      'Ce qui a changé dans Fabrik, du plus récent au plus ancien. Chaque modification visible du site ou du template y a sa ligne.',
+      'Ce qui a changé dans Fabrik, du plus récent au plus ancien. Une ligne par jour, avec tout ce qui a changé ce jour-là.',
     entries: [
       {
         date: '2026-12-18',
-        title: 'Le starter démarre sur une page blanche',
-        text: 'Plus de landing à effacer\u00a0: un nouveau projet s’ouvre sur «\u00a0Let’s design\u00a0», sans menu. Cette présentation vit désormais sur son propre site.',
-      },
-      {
-        date: '2026-12-18',
-        title: 'Six skills design de la communauté',
-        text: 'Impeccable, les Web Interface Guidelines de Vercel, unslop, et trois skills d’Emil Kowalski sont inclus dans le starter.',
-      },
-      {
-        date: '2026-12-18',
-        title: 'Un journal des changements',
-        text: 'Cette page\u00a0: les nouveautés de Fabrik en bref, avec un lien discret en bas de chaque page.',
+        changes: [
+          {
+            title: 'Le starter démarre sur une page blanche',
+            text: 'Plus de landing à effacer\u00a0: un nouveau projet s’ouvre sur «\u00a0Let’s design\u00a0», sans menu. Cette présentation vit désormais sur son propre site.',
+          },
+          {
+            title: 'Six skills design de la communauté',
+            text: 'Impeccable, les Web Interface Guidelines de Vercel, unslop, et trois skills d’Emil Kowalski sont inclus dans le starter.',
+          },
+          {
+            title: 'Un journal des changements',
+            text: 'Cette page\u00a0: les nouveautés de Fabrik en bref, avec un lien discret en bas de chaque page.',
+          },
+        ],
       },
       {
         date: '2026-11-23',
-        title: 'Nouvelle couleur\u00a0: vert sauge',
-        text: 'Le thème passe à un vert sauge plus doux, en clair comme en sombre.',
+        changes: [
+          {
+            title: 'Nouvelle couleur\u00a0: vert sauge',
+            text: 'Le thème passe à un vert sauge plus doux, en clair comme en sombre.',
+          },
+        ],
       },
       {
         date: '2026-11-18',
-        title: 'Le site parle anglais',
-        text: 'Un sélecteur FR / EN dans l’en-tête, des textes rangés dans deux fichiers, et un README en anglais.',
+        changes: [
+          {
+            title: 'Le site parle anglais',
+            text: 'Un sélecteur FR / EN dans l’en-tête, des textes rangés dans deux fichiers, et un README en anglais.',
+          },
+        ],
       },
       {
         date: '2026-11-13',
-        title: 'Pensé pour les designers',
-        text: 'Nouveaux textes, guide pas à pas, skills design, page 404, démo en ligne et image de partage.',
+        changes: [
+          {
+            title: 'Pensé pour les designers',
+            text: 'Nouveaux textes, guide pas à pas, skills design, page 404, démo en ligne et image de partage.',
+          },
+        ],
       },
     ],
   },

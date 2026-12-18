@@ -24,37 +24,51 @@ export const en: Dictionary = {
     eyebrow: 'Changelog',
     title: 'What’s new',
     intro:
-      'What changed in Fabrik, newest first. Every visible change to the site or the template gets a line here.',
+      'What changed in Fabrik, newest first. One line per day, with everything that changed that day.',
     entries: [
       {
         date: '2026-12-18',
-        title: 'The starter opens on a blank page',
-        text: 'No landing page to delete: a new project opens on "Let’s design", with no menu. This presentation now lives on its own site.',
-      },
-      {
-        date: '2026-12-18',
-        title: 'Six community design skills',
-        text: 'Impeccable, Vercel’s Web Interface Guidelines, unslop, and three of Emil Kowalski’s skills now ship with the starter.',
-      },
-      {
-        date: '2026-12-18',
-        title: 'A changelog',
-        text: 'This page: Fabrik’s latest changes at a glance, with a discreet link at the bottom of every page.',
+        changes: [
+          {
+            title: 'The starter opens on a blank page',
+            text: 'No landing page to delete: a new project opens on "Let’s design", with no menu. This presentation now lives on its own site.',
+          },
+          {
+            title: 'Six community design skills',
+            text: 'Impeccable, Vercel’s Web Interface Guidelines, unslop, and three of Emil Kowalski’s skills now ship with the starter.',
+          },
+          {
+            title: 'A changelog',
+            text: 'This page: Fabrik’s latest changes at a glance, with a discreet link at the bottom of every page.',
+          },
+        ],
       },
       {
         date: '2026-11-23',
-        title: 'New color: sage green',
-        text: 'The theme moves to a softer sage green, in both light and dark mode.',
+        changes: [
+          {
+            title: 'New color: sage green',
+            text: 'The theme moves to a softer sage green, in both light and dark mode.',
+          },
+        ],
       },
       {
         date: '2026-11-18',
-        title: 'The site speaks English',
-        text: 'An FR / EN switch in the header, text stored in two files, and an English README.',
+        changes: [
+          {
+            title: 'The site speaks English',
+            text: 'An FR / EN switch in the header, text stored in two files, and an English README.',
+          },
+        ],
       },
       {
         date: '2026-11-13',
-        title: 'Made for designers',
-        text: 'New copy, a step-by-step guide, design skills, a 404 page, a live demo and a share image.',
+        changes: [
+          {
+            title: 'Made for designers',
+            text: 'New copy, a step-by-step guide, design skills, a 404 page, a live demo and a share image.',
+          },
+        ],
       },
     ],
   },

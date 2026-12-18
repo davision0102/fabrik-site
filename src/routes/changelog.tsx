@@ -8,7 +8,8 @@ export const Route = createFileRoute('/changelog')({
 
 /**
  * Journal des changements. Les entrées sont dans `changelog.entries`
- * de src/i18n/fr.ts et en.ts, la plus récente en premier.
+ * de src/i18n/fr.ts et en.ts : une entrée par jour, la plus récente en
+ * premier, avec tous les changements du jour dans `changes`.
  */
 function ChangelogPage() {
   const { t, lang } = useI18n()
@@ -25,7 +26,7 @@ function ChangelogPage() {
       <ol className="mt-12 max-w-3xl border-t border-border/60">
         {c.entries.map((entry) => (
           <li
-            key={entry.date + entry.title}
+            key={entry.date}
             className="grid gap-1 border-b border-border/60 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6"
           >
             <time
@@ -34,10 +35,14 @@ function ChangelogPage() {
             >
               {formatDate(entry.date, lang)}
             </time>
-            <div>
-              <h2 className="font-medium">{entry.title}</h2>
-              <p className="mt-1 text-muted-foreground">{entry.text}</p>
-            </div>
+            <ul className="space-y-4">
+              {entry.changes.map((change) => (
+                <li key={change.title}>
+                  <h2 className="font-medium">{change.title}</h2>
+                  <p className="mt-1 text-muted-foreground">{change.text}</p>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>

@@ -22,4 +22,15 @@ describe('journal des changements', () => {
     expect(list).toEqual([...list].sort().reverse())
     for (const date of list) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
+
+  it('regroupe les changements d’un même jour sur une seule ligne', () => {
+    const list = dates(fr.changelog.entries)
+    expect(new Set(list).size).toBe(list.length)
+  })
+
+  it('a autant de changements par jour dans les deux langues', () => {
+    const counts = (entries: { changes: unknown[] }[]) =>
+      entries.map((e) => e.changes.length)
+    expect(counts(en.changelog.entries)).toEqual(counts(fr.changelog.entries))
+  })
 })

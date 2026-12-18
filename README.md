@@ -14,6 +14,6 @@ npm install
 npm run dev
 ```
 
-Les textes sont dans `src/i18n/fr.ts` et `src/i18n/en.ts`. Après chaque nouveauté du starter, ajoute une entrée en tête de `changelog.entries` (dans les deux fichiers) : la page `/changelog` et la date du pied de page suivent.
+Les textes sont dans `src/i18n/fr.ts` et `src/i18n/en.ts`. Après chaque nouveauté du starter, ajoute-la dans `changelog.entries` (dans les deux fichiers). Une ligne par jour : plusieurs changements le même jour vont dans la même entrée, chacun avec son titre. La page `/changelog` et la date du pied de page suivent.
 
 Les consignes pour les assistants IA sont dans `AGENTS.md`.
