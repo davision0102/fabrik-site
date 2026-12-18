@@ -11,7 +11,7 @@ export const site = {
    */
   repo: 'davision0102/fabrik',
   /** Adresse de cette vitrine en ligne (GitHub Pages, voir le skill `deploy`). */
-  demoUrl: 'https://davision0102.github.io/fabrik-design/',
+  demoUrl: 'https://davision0102.github.io/fabrik-site/',
   get githubUrl() {
     return `https://github.com/${this.repo}`
   },
