@@ -4,29 +4,44 @@
  * src/components/demo-player.tsx et les textes dans src/i18n/.
  */
 
-export type PreviewState = {
+/** Ce qui est affiché à l'écran, hors textes tapés. */
+export type Scene = {
+  /** Panneau de gauche : ce que tu fais. */
+  panel: 'github' | 'terminal' | 'chat'
+  /** GitHub : 0 = page du template, 1 = création du dépôt, 2 = dépôt créé. */
+  github: 0 | 1 | 2
+  /** Le site tourne-t-il (après `npm run dev`) ? */
+  site: boolean
   /** Nombre de blocs du portfolio affichés (0 = page blanche « Let's design »). */
   blocks: number
-  /** Couleur principale de l'aperçu. */
   theme: 'green' | 'blue'
-  /** Le site est-il en ligne (barre d'adresse publique) ? */
   online: boolean
 }
 
 export type ChatMessage = { from: 'user' | 'assistant'; text: string }
+export type TerminalLine = { text: string; output?: boolean }
+export type TypeTarget = 'repo' | 'terminal' | 'chat'
+/** Bouton sur lequel le curseur clique. */
+export type ClickTarget = 'template' | 'create'
 
 export type DemoEvent =
   | { kind: 'wait'; ms: number }
-  | { kind: 'type'; text: string }
+  | { kind: 'type'; into: TypeTarget; text: string }
   | { kind: 'send' }
+  | { kind: 'run' }
+  | { kind: 'out'; text: string }
   | { kind: 'say'; text: string }
-  | { kind: 'preview'; patch: Partial<PreviewState> }
+  | { kind: 'click'; target: ClickTarget }
+  | { kind: 'set'; patch: Partial<Scene> }
 
 export type DemoState = {
-  /** Texte en cours de frappe dans le champ du chat. */
-  draft: string
+  scene: Scene
+  /** Textes en cours de frappe, par champ. */
+  drafts: Record<TypeTarget, string>
+  terminal: TerminalLine[]
   messages: ChatMessage[]
-  preview: PreviewState
+  /** Bouton en train d'être cliqué. */
+  pressed: ClickTarget | null
 }
 
 /** Une étape vue par le visiteur (un point sous le lecteur). */
@@ -35,7 +50,10 @@ export type DemoStep = { label: string; events: DemoEvent[] }
 /** Position dans le scénario : l'événement en cours et les lettres tapées. */
 export type DemoPosition = { event: number; chars: number }
 
-export const initialPreview: PreviewState = {
+export const initialScene: Scene = {
+  panel: 'github',
+  github: 0,
+  site: false,
   blocks: 0,
   theme: 'green',
   online: false,
@@ -43,11 +61,14 @@ export const initialPreview: PreviewState = {
 
 /** Durées en millisecondes. */
 export const timing = {
-  char: 32,
-  afterType: 350,
-  send: 450,
-  say: 650,
-  preview: 550,
+  char: 30,
+  afterType: 300,
+  send: 400,
+  run: 350,
+  out: 450,
+  say: 500,
+  click: 450,
+  set: 450,
 }
 
 export function flatten(steps: DemoStep[]) {
@@ -63,30 +84,46 @@ export function flatten(steps: DemoStep[]) {
 /** L'état affiché à une position donnée, en rejouant les événements depuis le début. */
 export function stateAt(events: DemoEvent[], pos: DemoPosition): DemoState {
   const state: DemoState = {
-    draft: '',
+    scene: { ...initialScene },
+    drafts: { repo: '', terminal: '', chat: '' },
+    terminal: [],
     messages: [],
-    preview: { ...initialPreview },
+    pressed: null,
   }
 
-  const end = Math.min(pos.event, events.length)
-  for (let i = 0; i <= end && i < events.length; i++) {
+  const end = Math.min(pos.event, events.length - 1)
+  for (let i = 0; i <= end; i++) {
     const event = events[i]
     const current = i === pos.event
     switch (event.kind) {
       case 'type':
-        state.draft = current ? event.text.slice(0, pos.chars) : event.text
+        state.drafts[event.into] = current
+          ? event.text.slice(0, pos.chars)
+          : event.text
         break
       case 'send':
         if (!current) {
-          state.messages.push({ from: 'user', text: state.draft })
-          state.draft = ''
+          state.messages.push({ from: 'user', text: state.drafts.chat })
+          state.drafts.chat = ''
         }
+        break
+      case 'run':
+        if (!current) {
+          state.terminal.push({ text: state.drafts.terminal })
+          state.drafts.terminal = ''
+        }
+        break
+      case 'out':
+        state.terminal.push({ text: event.text, output: true })
         break
       case 'say':
         state.messages.push({ from: 'assistant', text: event.text })
         break
-      case 'preview':
-        Object.assign(state.preview, event.patch)
+      case 'click':
+        if (current) state.pressed = event.target
+        break
+      case 'set':
+        Object.assign(state.scene, event.patch)
         break
       case 'wait':
         break

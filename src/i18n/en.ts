@@ -23,21 +23,39 @@ export const en: Dictionary = {
   },
   demo: {
     eyebrow: 'Demo',
-    title: 'Watch Fabrik in action.',
+    title: 'From zero to live, in a few minutes.',
     intro:
-      'A conversation with your AI assistant on the left, your site on the right. In four requests, the blank page becomes a live portfolio.',
+      'On the left, what you do. On the right, what you get. Grab the template, start the site, and let your AI assistant do the rest.',
     player: 'Animated demo of Fabrik',
+    panels: { github: 'GitHub', terminal: 'Terminal', chat: 'AI assistant' },
+    github: {
+      label: 'Get the template',
+      url: 'github.com/davision0102/fabrik',
+      owner: 'davision0102',
+      repo: 'fabrik',
+      badge: 'Template',
+      description: 'A free React template to build a real website.',
+      useTemplate: 'Use this template',
+      newRepo: 'New repository',
+      nameLabel: 'Repository name',
+      name: 'my-portfolio',
+      create: 'Create repository',
+      created: 'Your repository is ready: your-name/my-portfolio',
+    },
+    terminal: {
+      label: 'Start the site',
+      clone: 'git clone github.com/your-name/my-portfolio',
+      cloned: 'Cloning into my-portfolio… done.',
+      install: 'cd my-portfolio && npm install',
+      installed: 'added 312 packages in 4s',
+      dev: 'npm run dev',
+      ready: 'VITE v8 ready → http://localhost:5173/',
+    },
     chat: {
-      title: 'AI assistant',
       placeholder: 'Describe what you want…',
       send: 'Send',
     },
     steps: [
-      {
-        label: 'Blank page',
-        prompt: '',
-        replies: [],
-      },
       {
         label: 'First page',
         prompt:
@@ -63,6 +81,7 @@ export const en: Dictionary = {
       },
     ],
     preview: {
+      waiting: 'Your site will show up here.',
       blankTitle: 'Let’s design.',
       blankText: 'This page is empty on purpose.',
       brand: 'Studio Lumen',
@@ -78,7 +97,7 @@ export const en: Dictionary = {
         'Design system',
       ],
       localUrl: 'localhost:5173',
-      onlineUrl: 'studio-lumen.github.io',
+      onlineUrl: 'your-name.github.io/my-portfolio',
       online: 'Live',
     },
     controls: {
@@ -99,7 +118,7 @@ export const en: Dictionary = {
         changes: [
           {
             title: 'A Demo page',
-            text: 'A new tab shows Fabrik in action: a conversation with the assistant on the left, the site building itself on the right.',
+            text: 'A new tab shows the whole journey: grab the template on GitHub, start the site, then ask the assistant for a page, a color and going live.',
           },
           {
             title: 'A terminal that types itself',

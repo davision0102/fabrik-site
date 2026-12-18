@@ -11,14 +11,34 @@ import {
 } from './demo-script'
 
 const steps: DemoStep[] = [
-  { label: 'Départ', events: [{ kind: 'wait', ms: 100 }] },
   {
-    label: 'Page',
+    label: 'GitHub',
     events: [
-      { kind: 'type', text: 'Salut' },
+      { kind: 'click', target: 'template' },
+      { kind: 'set', patch: { github: 1 } },
+      { kind: 'type', into: 'repo', text: 'site' },
+      { kind: 'wait', ms: 100 },
+    ],
+  },
+  {
+    label: 'Terminal',
+    events: [
+      { kind: 'set', patch: { panel: 'terminal' } },
+      { kind: 'type', into: 'terminal', text: 'npm run dev' },
+      { kind: 'run' },
+      { kind: 'out', text: 'ready' },
+      { kind: 'set', patch: { site: true } },
+      { kind: 'wait', ms: 100 },
+    ],
+  },
+  {
+    label: 'Chat',
+    events: [
+      { kind: 'set', patch: { panel: 'chat' } },
+      { kind: 'type', into: 'chat', text: 'Salut' },
       { kind: 'send' },
       { kind: 'say', text: '✓ Fait' },
-      { kind: 'preview', patch: { blocks: 3 } },
+      { kind: 'set', patch: { blocks: 3 } },
       { kind: 'wait', ms: 100 },
     ],
   },
@@ -26,29 +46,44 @@ const steps: DemoStep[] = [
 const { events, starts } = flatten(steps)
 
 describe('scénario de la démo', () => {
-  it('tape le message lettre par lettre dans le champ', () => {
-    const state = stateAt(events, { event: 1, chars: 3 })
-    expect(state.draft).toBe('Sal')
-    expect(state.messages).toEqual([])
+  it('montre le clic sur un bouton seulement pendant le clic', () => {
+    expect(stateAt(events, { event: 0, chars: 0 }).pressed).toBe('template')
+    expect(stateAt(events, { event: 1, chars: 0 }).pressed).toBe(null)
   })
 
-  it('envoie le message, affiche la réponse et change l’aperçu', () => {
+  it('tape le nom du dépôt lettre par lettre', () => {
+    const state = stateAt(events, { event: 2, chars: 2 })
+    expect(state.drafts.repo).toBe('si')
+    expect(state.scene.github).toBe(1)
+  })
+
+  it('lance la commande dans le terminal, puis le site apparaît', () => {
     const state = stateAt(events, stepEnd(starts, events.length, 1))
-    expect(state.draft).toBe('')
+    expect(state.scene.panel).toBe('terminal')
+    expect(state.terminal).toEqual([
+      { text: 'npm run dev' },
+      { text: 'ready', output: true },
+    ])
+    expect(state.drafts.terminal).toBe('')
+    expect(state.scene.site).toBe(true)
+  })
+
+  it('envoie le message à l’assistant et construit la page', () => {
+    const state = stateAt(events, stepEnd(starts, events.length, 2))
     expect(state.messages).toEqual([
       { from: 'user', text: 'Salut' },
       { from: 'assistant', text: '✓ Fait' },
     ])
-    expect(state.preview.blocks).toBe(3)
+    expect(state.scene.blocks).toBe(3)
   })
 
   it('avance lettre par lettre, puis d’événement en événement, puis s’arrête', () => {
-    expect(nextPosition(events, { event: 1, chars: 2 })?.pos).toEqual({
-      event: 1,
-      chars: 3,
-    })
-    expect(nextPosition(events, { event: 1, chars: 5 })?.pos).toEqual({
+    expect(nextPosition(events, { event: 2, chars: 1 })?.pos).toEqual({
       event: 2,
+      chars: 2,
+    })
+    expect(nextPosition(events, { event: 2, chars: 4 })?.pos).toEqual({
+      event: 3,
       chars: 0,
     })
     expect(nextPosition(events, { event: events.length - 1, chars: 0 })).toBe(
@@ -58,14 +93,14 @@ describe('scénario de la démo', () => {
 
   it('retrouve l’étape d’un événement', () => {
     expect(stepOf(starts, 0)).toBe(0)
-    expect(stepOf(starts, 3)).toBe(1)
+    expect(stepOf(starts, starts[2] + 1)).toBe(2)
   })
 })
 
 describe('textes de la démo', () => {
   it('ont les mêmes étapes et réponses en français et en anglais', () => {
     const shape = (s: typeof fr.demo.steps) =>
-      s.map((step) => [Boolean(step.prompt), step.replies.length])
+      s.map((step) => step.replies.length)
     expect(shape(en.demo.steps)).toEqual(shape(fr.demo.steps))
     expect(en.demo.preview.projects).toHaveLength(
       fr.demo.preview.projects.length,

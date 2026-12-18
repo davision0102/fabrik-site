@@ -25,21 +25,39 @@ export const fr = {
   },
   demo: {
     eyebrow: 'Démo',
-    title: 'Regarde Fabrik en action.',
+    title: 'De zéro à en ligne, en quelques minutes.',
     intro:
-      'Une conversation avec ton assistant IA à gauche, ton site à droite. En quatre demandes, la page blanche devient un portfolio en ligne.',
+      'À gauche, ce que tu fais. À droite, ce que tu obtiens. On récupère le template, on lance le site, puis l’assistant IA fait le reste.',
     player: 'Démo animée de Fabrik',
+    panels: { github: 'GitHub', terminal: 'Terminal', chat: 'Assistant IA' },
+    github: {
+      label: 'Récupérer le template',
+      url: 'github.com/davision0102/fabrik',
+      owner: 'davision0102',
+      repo: 'fabrik',
+      badge: 'Template',
+      description: 'Un template React gratuit pour créer un vrai site.',
+      useTemplate: 'Utiliser ce template',
+      newRepo: 'Nouveau dépôt',
+      nameLabel: 'Nom du dépôt',
+      name: 'mon-portfolio',
+      create: 'Créer le dépôt',
+      created: 'Ton dépôt est prêt\u00a0: ton-nom/mon-portfolio',
+    },
+    terminal: {
+      label: 'Lancer le site',
+      clone: 'git clone github.com/ton-nom/mon-portfolio',
+      cloned: 'Clonage de mon-portfolio… terminé.',
+      install: 'cd mon-portfolio && npm install',
+      installed: 'added 312 packages in 4s',
+      dev: 'npm run dev',
+      ready: 'VITE v8 ready → http://localhost:5173/',
+    },
     chat: {
-      title: 'Assistant IA',
       placeholder: 'Décris ce que tu veux…',
       send: 'Envoyer',
     },
     steps: [
-      {
-        label: 'Page blanche',
-        prompt: '',
-        replies: [],
-      },
       {
         label: 'Première page',
         prompt:
@@ -65,6 +83,7 @@ export const fr = {
       },
     ],
     preview: {
+      waiting: 'Ton site apparaîtra ici.',
       blankTitle: 'Let’s design.',
       blankText: 'Cette page est vide, et c’est voulu.',
       brand: 'Studio Lumen',
@@ -80,7 +99,7 @@ export const fr = {
         'Design system',
       ],
       localUrl: 'localhost:5173',
-      onlineUrl: 'studio-lumen.github.io',
+      onlineUrl: 'ton-nom.github.io/mon-portfolio',
       online: 'En ligne',
     },
     controls: {
@@ -101,7 +120,7 @@ export const fr = {
         changes: [
           {
             title: 'Une page Démo',
-            text: 'Un nouvel onglet montre Fabrik en action\u00a0: une conversation avec l’assistant à gauche, le site qui se construit à droite.',
+            text: 'Un nouvel onglet montre tout le parcours\u00a0: récupérer le template sur GitHub, lancer le site, puis demander à l’assistant une page, une couleur et la mise en ligne.',
           },
           {
             title: 'Un terminal qui s’écrit tout seul',
