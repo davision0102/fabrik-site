@@ -30,6 +30,10 @@ export const en: Dictionary = {
         date: '2026-12-18',
         changes: [
           {
+            title: 'Skills in the spotlight',
+            text: 'The home page now presents the 17 included skills, Fabrik’s own and the community’s.',
+          },
+          {
             title: 'The starter opens on a blank page',
             text: 'No landing page to delete: a new project opens on "Let’s design", with no menu. This presentation now lives on its own site.',
           },
@@ -117,6 +121,65 @@ export const en: Dictionary = {
           text: 'Your site is published automatically and for free on GitHub Pages. You get a real address to send to a client or add to your portfolio.',
         },
       ],
+    },
+    skills: {
+      eyebrow: 'Built-in skills',
+      title: '17 recipes so your AI works like a pro.',
+      text: 'A skill is a guide your assistant reads before it acts. Fabrik ships with 17: you don’t need to know them, it picks the right one based on what you ask.',
+      own: {
+        title: 'Fabrik’s own recipes',
+        text: 'Written for this project.',
+        items: [
+          'Create a page',
+          'Build a Figma design',
+          'Add a component',
+          'Make a form',
+          'Show data',
+          'Follow your design system',
+          'Polish the interface',
+          'Animate with taste',
+          'Write tests',
+          'Go live',
+          'Rename the project',
+        ],
+      },
+      community: {
+        title: 'The best design skills from the community',
+        text: 'Hand-picked references, included with their license.',
+        by: 'by',
+        items: [
+          {
+            name: 'Impeccable',
+            author: 'Paul Bakaus',
+            text: 'Critiques, polishes, makes it bolder',
+          },
+          {
+            name: 'Web Interface Guidelines',
+            author: 'Vercel',
+            text: 'Checks accessibility and usability',
+          },
+          {
+            name: 'unslop',
+            author: 'Damir Sokolovsky',
+            text: 'Removes the “AI look”',
+          },
+          {
+            name: 'Design Engineering',
+            author: 'Emil Kowalski',
+            text: 'Cares for high-end details',
+          },
+          {
+            name: 'Apple Design',
+            author: 'Emil Kowalski',
+            text: 'Motion, materials, typography',
+          },
+          {
+            name: 'Break UI',
+            author: 'Emil Kowalski',
+            text: 'Stress-tests with extreme content',
+          },
+        ],
+      },
     },
     steps: {
       eyebrow: 'Getting started',

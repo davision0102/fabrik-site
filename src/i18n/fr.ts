@@ -32,6 +32,10 @@ export const fr = {
         date: '2026-12-18',
         changes: [
           {
+            title: 'Les skills à l’honneur',
+            text: 'La page d’accueil présente les 17 skills inclus, ceux de Fabrik et ceux de la communauté.',
+          },
+          {
             title: 'Le starter démarre sur une page blanche',
             text: 'Plus de landing à effacer\u00a0: un nouveau projet s’ouvre sur «\u00a0Let’s design\u00a0», sans menu. Cette présentation vit désormais sur son propre site.',
           },
@@ -119,6 +123,65 @@ export const fr = {
           text: 'Ton site se publie tout seul et gratuitement sur GitHub Pages. Tu obtiens une vraie adresse à envoyer à un client ou à mettre dans ton portfolio.',
         },
       ],
+    },
+    skills: {
+      eyebrow: 'Skills inclus',
+      title: '17 recettes pour que l’IA travaille comme un pro.',
+      text: 'Un skill, c’est une fiche que ton assistant lit avant d’agir. Fabrik en contient 17\u00a0: tu n’as pas à les connaître, il choisit tout seul la bonne selon ta demande.',
+      own: {
+        title: 'Les recettes de Fabrik',
+        text: 'Écrites pour ce projet, en français.',
+        items: [
+          'Créer une page',
+          'Intégrer une maquette Figma',
+          'Ajouter un composant',
+          'Faire un formulaire',
+          'Afficher des données',
+          'Respecter ton design system',
+          'Peaufiner l’interface',
+          'Animer avec goût',
+          'Écrire des tests',
+          'Mettre en ligne',
+          'Renommer le projet',
+        ],
+      },
+      community: {
+        title: 'Les meilleurs skills design de la communauté',
+        text: 'Choisis parmi les références, inclus avec leur licence.',
+        by: 'par',
+        items: [
+          {
+            name: 'Impeccable',
+            author: 'Paul Bakaus',
+            text: 'Critique, peaufine, rend plus audacieux',
+          },
+          {
+            name: 'Web Interface Guidelines',
+            author: 'Vercel',
+            text: 'Vérifie l’accessibilité et l’ergonomie',
+          },
+          {
+            name: 'unslop',
+            author: 'Damir Sokolovsky',
+            text: 'Efface le «\u00a0look IA\u00a0»',
+          },
+          {
+            name: 'Design Engineering',
+            author: 'Emil Kowalski',
+            text: 'Soigne les détails haut de gamme',
+          },
+          {
+            name: 'Apple Design',
+            author: 'Emil Kowalski',
+            text: 'Mouvement, matières, typographie',
+          },
+          {
+            name: 'Break UI',
+            author: 'Emil Kowalski',
+            text: 'Teste avec des contenus extrêmes',
+          },
+        ],
+      },
     },
     steps: {
       eyebrow: 'Démarrage',

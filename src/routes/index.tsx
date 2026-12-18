@@ -37,6 +37,7 @@ function HomePage() {
       <Hero />
       <Stack />
       <Features />
+      <Skills />
       <Steps />
       <FinalCta />
     </>
@@ -213,6 +214,56 @@ function Features() {
             </div>
           )
         })}
+      </div>
+    </section>
+  )
+}
+
+function Skills() {
+  const { t } = useI18n()
+  const s = t.home.skills
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+      <SectionHeading eyebrow={s.eyebrow} title={s.title} text={s.text} />
+
+      <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="rounded-3xl border border-border p-7">
+          <h3 className="text-lg font-semibold">{s.own.title}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{s.own.text}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {s.own.items.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-border bg-secondary/40 px-3 py-1.5 text-sm"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-3xl border border-border p-7">
+          <h3 className="text-lg font-semibold">{s.community.title}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {s.community.text}
+          </p>
+          <ul className="mt-6 divide-y divide-border/60">
+            {s.community.items.map((item) => (
+              <li key={item.name} className="py-3 first:pt-0 last:pb-0">
+                <p className="text-sm">
+                  <span className="font-medium">{item.name}</span>{' '}
+                  <span className="text-muted-foreground">
+                    {s.community.by} {item.author}
+                  </span>
+                </p>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {item.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
